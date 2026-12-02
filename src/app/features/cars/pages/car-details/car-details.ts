@@ -7,6 +7,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Car } from '../../models/car.model';
 import { CarService } from '../../services/car.service';
 import { LoadState, withLoadState } from '../../../../shared/load-state';
+import { AuthCustomService } from '../../../../core/auth/auth-custom.service';
 
 @Component({
   selector: 'app-car-details',
@@ -18,6 +19,9 @@ export class CarDetails {
   private carService = inject(CarService);
   private readonly router = inject(Router);
   private snackBar = inject(MatSnackBar);
+  private authService = inject(AuthCustomService);
+  isAuthenicated = this.authService.isAuthenticated;
+
   readonly id = input.required<string>();
   readonly initial: LoadState<Car> = { status: 'loading' };
 
