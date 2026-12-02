@@ -3,6 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { MatButtonModule } from '@angular/material/button';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { Car } from '../../models/car.model';
 import { CarService } from '../../services/car.service';
 import { LoadState, withLoadState } from '../../../../shared/load-state';
@@ -16,6 +17,7 @@ import { LoadState, withLoadState } from '../../../../shared/load-state';
 export class CarDetails {
   private carService = inject(CarService);
   private readonly router = inject(Router);
+  private snackBar = inject(MatSnackBar);
   readonly id = input.required<string>();
   readonly initial: LoadState<Car> = { status: 'loading' };
 
@@ -40,7 +42,15 @@ export class CarDetails {
       error: (err: Error) => {
         this.deleteError.set(err.message);
         this.deleting.set(false);
+        this.openErrorSnackBar(err.message);
       },
+    });
+  }
+
+  private openErrorSnackBar(message: string): void {
+    this.snackBar.open(message, 'Dismiss', {
+      duration: 15000,
+      panelClass: ['error-snackbar']
     });
   }
 }

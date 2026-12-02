@@ -2,13 +2,14 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Car, CreateCarDto, UpdateCarDto } from '../models/car.model';
+import { environment } from '../../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CarService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:3000/api/v1/cars';
+  private readonly apiUrl = `${environment.apiUri}/cars`;
 
   getCars(): Observable<Car[]> {
     return this.http.get<Car[]>(this.apiUrl, { headers: { 'x-api-key': 'abc123' } });
